@@ -1,4 +1,4 @@
-package Conexion;
+package conexion;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -11,22 +11,15 @@ public class ConexionBD {
     public PreparedStatement ps = null;
     public ResultSet rs = null;
 
-    public Connection conectar() {
+    public static Connection conectar() {
+        Connection conexion = null;
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            
-            cnx = DriverManager.getConnection(
-                "jdbc:mysql://127.0.0.1:3306/gestor_polizas?useSSL=false&serverTimezone=UTC", 
-                "root", 
-                ""
-            );
-            System.out.println("Conexion exitosa a la base de datos Gestor de Polizas");
-        } catch (ClassNotFoundException e) {
-            System.out.println("Error: No se encontro el driver JDBC de MySQL. " + e.getMessage());
-        } catch (SQLException e) {
-            System.out.println("Error de conexion: " + e.getMessage());
+            conexion = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/gestor_polizas?useSSL=false&serverTimezone=UTC", "root", "");
+        } catch (ClassNotFoundException | SQLException e) {
+            System.err.println("Error de conexión: " + e.getMessage());
         }
-        return cnx;
+        return conexion;
     }
 
     public void close() {
